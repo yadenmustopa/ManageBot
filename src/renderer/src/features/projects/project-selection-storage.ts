@@ -6,7 +6,6 @@ type ActiveProjectStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 const activeProjectSchema = z.string().trim().min(1);
 
-/** Persists the last-selected project across restarts (PRD FR-02 "project state remains consistent across application restarts"). */
 export function readActiveProjectId(storage: ActiveProjectStorage = window.localStorage): string | null {
   try {
     const raw = storage.getItem(ACTIVE_PROJECT_STORAGE_KEY);

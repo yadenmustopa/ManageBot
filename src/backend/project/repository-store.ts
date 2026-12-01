@@ -49,12 +49,6 @@ function healthOf(
   return "available";
 }
 
-/**
- * Resolves and validates a folder for repository import (PRD FR-03 Method A). Read-only: never
- * creates, moves or deletes anything on disk. Resolves through symlinks with `realpath` so the
- * stored `canonical_path` is the real, de-duplicated location (PRD 11.3 "validate canonical
- * paths" / "validate symlink boundaries").
- */
 async function resolveImportPath(path: string): Promise<string> {
   const trimmed = path.trim();
   if (trimmed.length === 0) throw new RepositoryError(sourceText("error.backend.repositoryPathRequired"));
@@ -69,11 +63,6 @@ async function resolveImportPath(path: string): Promise<string> {
   return canonical;
 }
 
-/**
- * Direct CRUD on `projection_repositories` / `project_repositories`, the same non-event-sourced
- * shape as `ProjectStore` (see `migrations/0070-projects.ts`). Git inspection (`git-inspect.ts`)
- * is the only part of this store that leaves the process; everything else is plain SQLite.
- */
 export class RepositoryStore {
   constructor(private readonly database: OpenBotDatabase) {}
 
@@ -179,7 +168,6 @@ export class RepositoryStore {
     return repository;
   }
 
-  /** Re-runs Git inspection and refreshes the stored metadata. Never touches disk. */
   async refreshRepository(repositoryId: string, now = new Date().toISOString()): Promise<OpenBotRepository> {
     const current = this.requireRepository(repositoryId);
     let exists = true;
@@ -214,7 +202,6 @@ export class RepositoryStore {
     });
   }
 
-  /** Removes only the project's association. Never deletes the repository row or disk files. */
   detachRepository(projectId: string, repositoryId: string): void {
     this.database.connection
       .prepare("DELETE FROM project_repositories WHERE project_id = ? AND repository_id = ?")

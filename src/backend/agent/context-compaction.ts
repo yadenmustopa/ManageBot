@@ -510,11 +510,6 @@ export class ContextCompaction {
     const hold: CompactionHold = { agentId, client, turnId: null };
     this.#compacting.set(threadId, hold);
     const runsInRequest = client.contextCompaction === "request";
-    // Compaction is best-effort background maintenance of an already-running session, not a fresh
-    // session launch (contrast the other three call sites, which must fail loudly rather than
-    // fall back — PRD FR-04). A resolution failure here (e.g. the repository folder disappeared
-    // mid-session) degrades to the agent's own workspace rather than aborting compaction, matching
-    // the rest of this method's existing swallow-and-continue error handling below.
     const executionContext = runsInRequest
       ? yield* resolveAgentExecutionContext(this.#store.database, agent, threadId, this.#store.sharedRoot).pipe(
           Effect.catch(() => Effect.succeed(null)),

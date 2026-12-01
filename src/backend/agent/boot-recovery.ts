@@ -445,11 +445,6 @@ export class BootRecovery {
               ? yield* this.#threads.threadParams(agent, client, session.externalSessionId).pipe(toBootRecoveryFailed)
               : { threadId: session.externalSessionId };
           if (!client.readHistory) return;
-          // `threadParams` already resolves a repository-scoped `cwd` when it applies (the "active
-          // session" branch above); the fallback below covers retired/non-active sessions, where
-          // `params` has no `cwd` at all — resolve the same way rather than defaulting straight to
-          // `agent.workspacePath`, so a retired session's history import still honors its thread's
-          // repository scope.
           const executionContext =
             typeof params.cwd === "string"
               ? null

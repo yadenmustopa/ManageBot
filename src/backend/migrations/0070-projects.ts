@@ -1,28 +1,5 @@
 import type { OpenBotMigration } from "./migration";
 
-// Project and repository management core (OpenBot Dev Workspace Phase 1, FR-01/FR-02/FR-03).
-//
-// These are plain config-style projections, written and read directly through `OpenBotDatabase`
-// without an `orchestration_events` entry per write: the same shape already used for
-// `projection_mcp_servers` (see `mcp-server-store.ts`). There is no replay concern here (unlike
-// threads/messages), so an event log would add ceremony without a reader.
-//
-// `projection_workspaces`: a workspace groups projects. For MVP a single default workspace is
-// created automatically (`ProjectStore.ensureDefaultWorkspace`); multi-workspace UI is a later
-// phase.
-//
-// `projection_projects`: belongs to a workspace. `pinned` and `sort_order` back FR-02's "pin
-// favorite projects" / "reorder projects".
-//
-// `projection_repositories`: a registered Git working tree, Method A (local import) only for
-// Phase 1 — no clone/remote-host repositories yet, so `host_id` is always `'local'` for now, but
-// the column exists per the PRD's execution-host data model so Phase 7 is additive, not a rename.
-// `(host_id, canonical_path)` is unique: re-importing the same folder on the same host is a
-// conflict the service layer surfaces (FR-03 "Detect duplicate registrations on the same host").
-//
-// `project_repositories`: a many-to-many join, since the PRD's data model allows a repository to
-// belong to more than one project (9.2 "Use a join entity if repositories can be associated with
-// multiple projects").
 const PROJECTS_SCHEMA_SQL = `
   CREATE TABLE IF NOT EXISTS projection_workspaces (
     workspace_id TEXT PRIMARY KEY,
@@ -75,7 +52,6 @@ const PROJECTS_SCHEMA_SQL = `
   CREATE INDEX IF NOT EXISTS project_repositories_repository ON project_repositories(repository_id);
 `;
 
-/** The four tables right after migration 70, for the migration tests of earlier versions. */
 export const PROJECTS_TABLES_AFTER_MIGRATION: Record<string, never[]> = {
   projection_workspaces: [],
   projection_projects: [],
@@ -86,6 +62,5 @@ export const PROJECTS_TABLES_AFTER_MIGRATION: Record<string, never[]> = {
 export const migration: OpenBotMigration = {
   version: 70,
   name: "projects",
-  // Only creates tables, so no foreign-key pause and no vacuum: identical reasoning to v38.
   up: (db) => db.exec(PROJECTS_SCHEMA_SQL),
 };

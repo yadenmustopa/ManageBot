@@ -1,12 +1,5 @@
 import type { OpenBotMigration } from "./migration";
 
-// OpenBot Dev Workspace Phase 3 (FR-09): a registered Git worktree, managed or merely discovered.
-//
-// Plain config-style projection, same shape as migration 0070's `projection_repositories` — no
-// event-sourcing (see that migration's own reasoning, identical here).
-//
-// `task_id` is nullable and unused until Phase 4 (Development Tasks) exists; the column is here now
-// so that phase is additive rather than a rename, per the PRD's own data model (9.2).
 const WORKTREES_SCHEMA_SQL = `
   CREATE TABLE IF NOT EXISTS projection_worktrees (
     worktree_id TEXT PRIMARY KEY,
@@ -26,7 +19,6 @@ const WORKTREES_SCHEMA_SQL = `
   CREATE INDEX IF NOT EXISTS worktrees_repository ON projection_worktrees(repository_id);
 `;
 
-/** The one table right after migration 72, for the migration tests of earlier versions. */
 export const WORKTREES_TABLES_AFTER_MIGRATION: Record<string, never[]> = {
   projection_worktrees: [],
 };
@@ -34,6 +26,5 @@ export const WORKTREES_TABLES_AFTER_MIGRATION: Record<string, never[]> = {
 export const migration: OpenBotMigration = {
   version: 72,
   name: "worktrees",
-  // Only creates a table, so no foreign-key pause and no vacuum: identical reasoning to v38/v70/v71.
   up: (db) => db.exec(WORKTREES_SCHEMA_SQL),
 };

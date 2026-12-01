@@ -99,11 +99,6 @@ function seedRepositories(projectId: string): { repository: OpenBotRepository; p
   return [{ repository, projectId }];
 }
 
-/**
- * In-memory preview implementation of the `projects` and `repositories` IPC groups (OpenBot Dev
- * Workspace Phase 1). This is the Storybook/preview product surface, not a test double, so it
- * seeds real-looking data rather than returning empty lists (see `src/renderer/AGENTS.md`).
- */
 export function createMockProjectWorkspace(): {
   projects: ProjectsDesktopApi;
   repositories: RepositoriesDesktopApi;

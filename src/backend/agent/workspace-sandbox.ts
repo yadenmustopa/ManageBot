@@ -92,13 +92,6 @@ export function workspaceTemporaryPaths(platform: NodeJS.Platform = process.plat
   return [...new Set(platform === "win32" ? [tmpdir()] : ["/tmp", tmpdir()])];
 }
 
-/**
- * `writableRoots` defaults to `workspaceWritableRoots(agent, sharedRoot)` — every existing caller
- * is unaffected. Pass it explicitly (e.g. `RepositoryContextResolver`'s resolved roots) to fence a
- * repository-scoped session to its repository instead of the agent's own workspace (PRD FR-04: the
- * resolved directory "must also feed workspace-writable-roots-equivalent fencing, or isolation is
- * cosmetic").
- */
 export function codexSandboxPolicy(
   agent: SandboxedAgent,
   sharedRoot: string,

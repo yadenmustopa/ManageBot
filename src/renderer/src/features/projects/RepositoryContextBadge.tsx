@@ -27,12 +27,6 @@ async function loadRepositoryContext(port: ProjectPort, threadId: string): Promi
   };
 }
 
-/**
- * PRD FR-04 "context visibility" / 7.4 "persistent repository context bar", reduced to what Phase 2
- * actually has: Project › Repository › Branch. Renders nothing for a thread with no repository
- * scope (every thread that existed before Phase 2, and the overwhelming majority of threads today)
- * — this is additive, not a replacement for anything in `ConversationHeader`.
- */
 export function RepositoryContextBadge(props: { threadId: string | null | undefined; port?: () => ProjectPort }) {
   const [context, setContext] = createSignal<RepositoryContext | null>(null);
   const port = () => (props.port ?? projectPort)();

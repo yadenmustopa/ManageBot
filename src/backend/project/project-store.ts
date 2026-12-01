@@ -44,15 +44,9 @@ function projectRow(row: ReturnType<typeof databaseRow>): OpenBotProject {
   };
 }
 
-/**
- * Direct CRUD on `projection_workspaces` / `projection_projects`, the same shape as
- * `McpServerStore`: these are config-style entities with nothing to replay, so there is no
- * `orchestration_events` entry per write (see `migrations/0070-projects.ts`).
- */
 export class ProjectStore {
   constructor(private readonly database: OpenBotDatabase) {}
 
-  /** For MVP (PRD FR-01): a single default workspace, created once and reused. */
   ensureDefaultWorkspace(now = new Date().toISOString()): OpenBotWorkspace {
     const db = this.database.connection;
     return withTransaction(db, () => {

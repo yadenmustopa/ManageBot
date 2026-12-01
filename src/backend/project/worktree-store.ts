@@ -55,14 +55,6 @@ function slugifyBranch(branchName: string): string {
   return slug;
 }
 
-/**
- * Managed path convention: `<repo-parent>/.openbot-worktrees/<repo-name>/<branch-slug>`, sitting
- * beside the repository (git requires a worktree to live outside the main repo's own tree). The
- * branch name is never used verbatim as a path segment — only a sanitized slug is — and the final
- * path is verified to stay inside the managed root (PRD 11.3 "prevent directory traversal"), the
- * same `resolve()` + prefix-check pattern `scripts/dev-automation/tools.ts`'s `resolveWritablePath`
- * already uses elsewhere in this repo.
- */
 function managedWorktreePath(repository: { canonicalPath: string }, branchSlug: string): string {
   const root = resolve(dirname(repository.canonicalPath), MANAGED_WORKTREES_DIR, basename(repository.canonicalPath));
   const target = resolve(root, branchSlug);
@@ -72,11 +64,6 @@ function managedWorktreePath(repository: { canonicalPath: string }, branchSlug: 
   return target;
 }
 
-/**
- * Direct CRUD on `projection_worktrees`, same non-event-sourced shape as `RepositoryStore` (see
- * migration 0072). `git-worktree.ts` is the only part of this store that leaves the process or
- * touches disk beyond the SQLite file.
- */
 export class WorktreeStore {
   constructor(
     private readonly database: OpenBotDatabase,
@@ -179,7 +166,6 @@ export class WorktreeStore {
     };
   }
 
-  /** Detects a worktree whose on-disk path or Git registration is gone (PRD FR-09 "stale"). Never deletes the row. */
   async refreshWorktree(worktreeId: string, now = new Date().toISOString()): Promise<OpenBotWorktree> {
     const worktree = this.requireWorktree(worktreeId);
     const status = await this.inspectWorktree(worktreeId);
@@ -196,11 +182,6 @@ export class WorktreeStore {
     });
   }
 
-  /**
-   * Never removes a dirty worktree unless `force` is explicitly true (PRD 11.2/FR-09: "Never
-   * remove dirty worktrees automatically", "Never use force removal by default"). The caller —
-   * the IPC handler — is where that authorization decision belongs; this method only enforces it.
-   */
   async removeWorktree(worktreeId: string, force: boolean): Promise<void> {
     const worktree = this.requireWorktree(worktreeId);
     const repository = this.repositories.requireRepository(worktree.repositoryId);
@@ -214,7 +195,6 @@ export class WorktreeStore {
     this.database.connection.prepare("DELETE FROM projection_worktrees WHERE worktree_id = ?").run(worktreeId);
   }
 
-  /** PRD FR-09 "detect worktrees created outside the application": known to Git, unknown to this app. */
   async listUntrackedWorktreePaths(repositoryId: string): Promise<string[]> {
     const repository = this.repositories.requireRepository(repositoryId);
     const gitWorktrees = await listGitWorktrees(repository.canonicalPath);

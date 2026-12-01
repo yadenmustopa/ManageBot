@@ -41,8 +41,6 @@ export function worktreeIpcHandlers({ worktrees }: WorktreeIpcDependencies): Pic
       refresh: payloadHandler(validInput(parseWorktreeIdInput), ({ worktreeId }: WorktreeIdInput) =>
         worktrees.refreshWorktree(worktreeId),
       ),
-      // `force` defaults to false: removal of a dirty worktree is a protected action (PRD 11.2) that
-      // requires the renderer to have surfaced an explicit confirmation before ever sending `true`.
       remove: payloadHandler(validInput(parseRemoveWorktreeInput), ({ worktreeId, force }: RemoveWorktreeInput) =>
         worktrees.removeWorktree(worktreeId, force ?? false),
       ),

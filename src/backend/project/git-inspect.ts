@@ -6,12 +6,6 @@ const execFileAsync = promisify(execFile);
 const GIT_TIMEOUT_MS = 10_000;
 const GIT_MAX_BUFFER = 4 * 1024 * 1024;
 
-/**
- * Runs one read-only `git` subcommand with an argument array (never a shell string) in `cwd`.
- * Per PRD 11.3 ("use argument-safe subprocess execution", "do not interpolate untrusted input into
- * shell commands"): every caller here passes a fixed, hardcoded `args` array, and the only
- * untrusted value is `cwd` itself, which the caller must have already resolved to a real directory.
- */
 async function git(cwd: string, args: string[]): Promise<string | null> {
   try {
     const { stdout } = await execFileAsync("git", args, {
@@ -30,11 +24,8 @@ export interface GitInspection {
   isWorkingTree: boolean;
   toplevel: string | null;
   remoteUrl: string | null;
-  /** null when HEAD is detached or the branch cannot be read. */
   currentBranch: string | null;
-  /** Best-effort; null when there is no `origin` remote-tracking HEAD to read. */
   defaultBranch: string | null;
-  /** null only when the dirty check itself failed (e.g. git missing); true/false otherwise. */
   dirty: boolean | null;
 }
 

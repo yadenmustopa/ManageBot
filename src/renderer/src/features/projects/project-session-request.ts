@@ -16,7 +16,6 @@ export function requestRepositorySession(
   setPendingRepositorySession({ projectId, repositoryId, worktreeId });
 }
 
-/** Reads and clears the pending request in one step, so it is applied at most once. */
 export function consumePendingRepositorySession(): PendingRepositorySession | null {
   const pending = pendingRepositorySession();
   if (pending) setPendingRepositorySession(null);

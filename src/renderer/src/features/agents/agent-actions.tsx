@@ -86,10 +86,6 @@ const AgentActions = createSimpleContext({
       return newAgent;
     }
 
-    // PRD 7.5 "new session flow", reduced scope: when the agent being created was started from
-    // `ProjectDashboard`'s "New coding session" action (`requestRepositorySession`), scope the new
-    // agent's thread to that repository once it exists. Every other agent-creation path (the vast
-    // majority) has no pending request, so this is a no-op for them — fully additive.
     async function applyPendingRepositorySession(threadId: string | null): Promise<void> {
       const pending = consumePendingRepositorySession();
       if (!pending || !threadId) return;
@@ -100,11 +96,7 @@ const AgentActions = createSimpleContext({
           repositoryId: pending.repositoryId,
           worktreeId: pending.worktreeId,
         });
-      } catch {
-        // Best-effort: a failure here only means the new conversation won't show its repository
-        // badge yet (RepositoryContextBadge re-fetches per thread, so a retry later still works).
-        // It must never fail or roll back the agent creation that already succeeded.
-      }
+      } catch {}
     }
 
     async function createAgent(draft: FirstAgentDraft = agentSetupDraft()) {

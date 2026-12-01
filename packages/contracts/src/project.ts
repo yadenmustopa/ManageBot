@@ -335,7 +335,6 @@ export interface ThreadRepositoryScope {
   threadId: string;
   projectId: string | null;
   repositoryId: string | null;
-  /** Phase 3: when set, a session's execution context resolves to this worktree, not the repository root. */
   worktreeId: string | null;
 }
 
@@ -406,7 +405,6 @@ export interface OpenBotWorktree {
 
 export interface WorktreeStatus {
   worktreeId: string;
-  /** false when the directory is missing on disk. */
   exists: boolean;
   isWorkingTree: boolean;
   currentBranch: string | null;
