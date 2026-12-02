@@ -166,7 +166,7 @@ try {
     await setup.getByRole("textbox", { name: "Name", exact: true }).fill(agentName);
     await setup.getByRole("button", { name: "Create agent", exact: true }).click();
     await conversation.getByRole("heading", { name: agentName }).waitFor();
-    const badge = conversation.locator(".repository-context-badge");
+    const badge = conversation.getByRole("region", { name: "Repository context", exact: true });
     await badge.waitFor();
     const text = await badge.innerText();
     assert.ok(text.includes(projectName), `The badge does not show the project: ${text}`);
@@ -186,7 +186,7 @@ try {
     const unscopedName = (await unscoped.locator("strong").first().innerText()).trim();
     await unscoped.click();
     await conversation.getByRole("heading", { name: unscopedName }).first().waitFor();
-    await conversation.locator(".repository-context-badge").waitFor({ state: "detached" });
+    await conversation.getByRole("region", { name: "Repository context", exact: true }).waitFor({ state: "detached" });
     assert.equal(await conversation.getByText(projectName).count(), 0, "An unscoped conversation shows the badge.");
   });
 

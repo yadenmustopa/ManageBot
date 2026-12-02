@@ -1,5 +1,6 @@
 import type { OpenBotRepository } from "@openbot/contracts/project";
 import { FolderGit2, GitBranch, Text } from "@openbot/ui";
+import { useText } from "@openbot/ui/text";
 import { createEffect, createSignal, Show } from "solid-js";
 import { type ProjectPort, projectPort } from "./project-port";
 
@@ -28,6 +29,7 @@ async function loadRepositoryContext(port: ProjectPort, threadId: string): Promi
 }
 
 export function RepositoryContextBadge(props: { threadId: string | null | undefined; port?: () => ProjectPort }) {
+  const { t } = useText();
   const [context, setContext] = createSignal<RepositoryContext | null>(null);
   const port = () => (props.port ?? projectPort)();
 
@@ -51,7 +53,7 @@ export function RepositoryContextBadge(props: { threadId: string | null | undefi
   return (
     <Show when={context()}>
       {(data) => (
-        <div class="repository-context-badge">
+        <section aria-label={t("project.context.label")} class="repository-context-badge">
           <FolderGit2 aria-hidden="true" />
           <Text as="span" variant="caption" tone="muted">
             {data().projectName}
@@ -72,7 +74,7 @@ export function RepositoryContextBadge(props: { threadId: string | null | undefi
               </span>
             )}
           </Show>
-        </div>
+        </section>
       )}
     </Show>
   );

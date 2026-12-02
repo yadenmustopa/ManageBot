@@ -6007,6 +6007,7 @@
   "mobile.share.extension.unconfirmed": ["nl"],
   "notification.workflowApproval": ["ko"],
   "notification.workflowOutput": ["ko"],
+  "project.context.label": ["ar", "de", "es", "fr", "he", "it", "ja", "ko", "nl", "pl", "pt", "ru", "tr", "zh"],
   "project.create.close": ["ar", "de", "es", "fr", "he", "it", "ja", "ko", "nl", "pl", "pt", "ru", "tr", "zh"],
   "project.create.title": ["ar", "de", "es", "fr", "he", "it", "ja", "ko", "nl", "pl", "pt", "ru", "tr", "zh"],
   "project.dashboard.importRepository": [

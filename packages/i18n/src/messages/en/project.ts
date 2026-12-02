@@ -1,6 +1,7 @@
 import { defineMessages } from "../../message";
 
 export const messages = defineMessages("project", {
+  "project.context.label": "Repository context",
   "project.sidebar.label": "Projects",
   "project.sidebar.title": "Projects",
   "project.sidebar.new": "New project",
